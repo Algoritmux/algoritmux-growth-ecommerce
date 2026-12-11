@@ -28,6 +28,9 @@ export function Footer() {
           <Link to="/politica-de-privacidade">Política de Privacidade</Link>
           <Link to="/termos-de-uso">Termos de Uso</Link>
           <Link to="/lgpd">LGPD</Link>
+          <a href="#preferencias-de-cookies" data-cookie-preferences>
+            Preferências de cookies
+          </a>
         </div>
         <div className="footer-contact">
           <h2>Contato</h2>
