@@ -3,8 +3,8 @@ export const site = {
   siteUrl: 'https://algoritmux.com',
   logo: '/images/branding/logo.png',
   email: 'contato@algoritmux.com',
-  phone: '+55 (14) 99126-7766',
-  whatsapp: 'https://wa.me/5514991267766',
+  phone: '+55 (14) 99198-6464',
+  whatsapp: 'https://wa.me/5514991986464',
   description:
     'Conectando dados, tecnologia e design para estruturar sistemas previsíveis de vendas corporativas.',
   socials: [
