@@ -25,6 +25,7 @@ class Article extends Model implements HasRichContent
      */
     protected $fillable = [
         'author_id',
+        'public_author',
         'title',
         'slug',
         'excerpt',

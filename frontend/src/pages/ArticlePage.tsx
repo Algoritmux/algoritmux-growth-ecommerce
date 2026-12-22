@@ -145,7 +145,7 @@ export function ArticlePage() {
         });
       });
 
-    fetchArticles({ signal: controller.signal })
+    fetchArticles({ signal: controller.signal, firstPageOnly: true })
       .then((apiArticles) =>
         setRecommendationsState({
           slug,

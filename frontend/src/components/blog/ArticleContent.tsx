@@ -20,18 +20,13 @@ export function ArticleContent({ html, inlineLeadMagnet }: ArticleContentProps) 
     });
 
     const blocks = [...document.body.children];
-    let paragraphCount = 0;
-    let splitIndex = blocks.findIndex((block) => {
-      if (block.tagName === 'P') {
-        paragraphCount += 1;
-      }
-
-      return paragraphCount === 2;
+    const halfway = Math.ceil((document.body.textContent?.length ?? 0) / 2);
+    let length = 0;
+    const boundary = blocks.findIndex(block => {
+      length += block.textContent?.length ?? 0;
+      return length >= halfway && !/^H[1-6]$/.test(block.tagName);
     });
-
-    if (splitIndex < 0) {
-      splitIndex = Math.min(1, blocks.length - 1);
-    }
+    const splitIndex = boundary < 0 ? blocks.length - 1 : boundary;
 
     return {
       introduction: blocks

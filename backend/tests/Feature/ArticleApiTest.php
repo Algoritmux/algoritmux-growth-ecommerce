@@ -28,6 +28,15 @@ class ArticleApiTest extends TestCase
         parent::tearDown();
     }
 
+    public function test_public_signature_preserves_original_author(): void
+    {
+        $article = Article::factory()->published()->create(['public_author' => 'Hugo Hoch']);
+
+        $this->getJson('/api/v1/articles')->assertOk()->assertJsonPath('data.0.author.name', 'Hugo Hoch');
+        $this->getJson("/api/v1/articles/{$article->slug}")->assertOk()->assertJsonPath('data.author.name', 'Hugo Hoch');
+        $this->assertSame($article->author_id, $article->fresh()->author_id);
+    }
+
     public function test_index_returns_only_live_articles_ordered_by_latest_without_full_content(): void
     {
         $older = Article::factory()->published()->create([

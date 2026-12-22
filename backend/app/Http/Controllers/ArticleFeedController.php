@@ -52,6 +52,7 @@ class ArticleFeedController extends Controller
             ->select([
                 'id',
                 'author_id',
+                'public_author',
                 'title',
                 'slug',
                 'excerpt',
@@ -145,7 +146,7 @@ class ArticleFeedController extends Controller
 
             if ($article->relationLoaded('author') && filled($article->author?->name)) {
                 $creator = $document->createElementNS(self::DC_NAMESPACE, 'dc:creator');
-                $creator->appendChild($document->createTextNode($article->author->name));
+                $creator->appendChild($document->createTextNode($article->public_author ?? $article->author->name));
                 $item->appendChild($creator);
             }
 

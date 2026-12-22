@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import articlesCss from '../assets/styles/articles.css?raw';
 import { ArticleContent } from '../components/blog/ArticleContent';
+import { DiagnosticContext } from '../layouts/DiagnosticContext';
 import { ArticlePage } from '../pages/ArticlePage';
 import { BlogPage } from '../pages/BlogPage';
 
@@ -57,11 +58,12 @@ function renderBlog() {
   );
 }
 
+const openDiagnostic = vi.fn();
 function renderArticle(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/blog/:slug" element={<ArticlePage />} />
+        <Route path="/blog/:slug" element={<DiagnosticContext.Provider value={openDiagnostic}><ArticlePage /></DiagnosticContext.Provider>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -259,6 +261,8 @@ describe('integração pública de artigos', () => {
     expect(
       document.querySelector('.article-lead-magnet-sidebar .lead-magnet-card--sidebar'),
     ).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Peça seu Diagnóstico de Performance/ }));
+    expect(openDiagnostic).toHaveBeenCalledOnce();
     expect(
       document.querySelector('.article-lead-magnet-inline .lead-magnet-card--inline'),
     ).not.toBeNull();
@@ -349,10 +353,10 @@ describe('integração pública de artigos', () => {
     expect(screen.getByText('Texto seguinte.')).toBeVisible();
   });
 
-  it('insere o lead magnet mobile após os dois primeiros parágrafos', () => {
+  it('insere o lead magnet mobile após metade do texto sem separar o subtítulo', () => {
     render(
       <ArticleContent
-        html="<p>Introdução.</p><p>Segundo parágrafo.</p><h2>Primeira seção</h2><p>Continuação.</p>"
+        html="<p>Introdução.</p><p>Segundo parágrafo.</p><p>Terceiro parágrafo.</p><h2>Primeira seção</h2><p>Continuação.</p>"
         inlineLeadMagnet={<aside data-testid="inline-lead-magnet">Material</aside>}
       />,
     );
@@ -361,6 +365,7 @@ describe('integração pública de artigos', () => {
     expect(segments).toHaveLength(2);
     expect(segments[0]).toHaveTextContent('Introdução.');
     expect(segments[0]).toHaveTextContent('Segundo parágrafo.');
+    expect(segments[0]).toHaveTextContent('Terceiro parágrafo.');
     expect(segments[0]).not.toHaveTextContent('Primeira seção');
     expect(screen.getByTestId('inline-lead-magnet')).toBeVisible();
     expect(segments[1]).toHaveTextContent('Primeira seção');

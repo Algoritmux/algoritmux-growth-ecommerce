@@ -265,7 +265,7 @@ describe('navegação e diagnóstico', () => {
 
     expect(
       JSON.parse(
-        String(fetchSpy.mock.calls[0][1]?.body),
+        String(fetchSpy.mock.calls.find(([, init]) => init?.method === 'POST')?.[1]?.body),
       ),
     ).toMatchObject({
       whatsapp: '5518999999999',
@@ -282,7 +282,7 @@ describe('navegação e diagnóstico', () => {
 
     expect(
       JSON.parse(
-        String(fetchSpy.mock.calls[0][1]?.body),
+        String(fetchSpy.mock.calls.find(([, init]) => init?.method === 'POST')?.[1]?.body),
       ),
     ).not.toHaveProperty('website');
 
@@ -350,7 +350,7 @@ describe('navegação e diagnóstico', () => {
       ),
     ).toBeVisible();
 
-    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(fetchSpy.mock.calls.some(([, init]) => init?.method === 'POST')).toBe(false);
 
     fetchSpy.mockRestore();
   });

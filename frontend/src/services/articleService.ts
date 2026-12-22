@@ -8,6 +8,7 @@ import type { Article } from '../types/content';
 
 type RequestOptions = {
   signal?: AbortSignal;
+  firstPageOnly?: boolean;
 };
 
 export class ArticleApiError extends Error {
@@ -153,7 +154,7 @@ function mapApiArticle(
         : resolveArticleContentHtml(contentHtml),
     metadata: {
       title:
-        article.seo.title ??
+        article.seo.title?.trim().replace(/\s+/g, ' ') ||
         `${article.title} | Blog Algoritmux`,
       description:
         article.seo.description ??
@@ -201,7 +202,12 @@ export async function fetchArticles(
     options,
   );
 
-  return response.data.map((article) => mapApiArticle(article));
+  const articles = [...response.data];
+  for (let page = 2; !options?.firstPageOnly && page <= (response.meta?.last_page ?? 1); page++) {
+    const next = await request<ArticlesApiResponse>('/api/v1/articles?page=' + page, options);
+    articles.push(...next.data);
+  }
+  return articles.map((article) => mapApiArticle(article));
 }
 
 export async function fetchArticle(

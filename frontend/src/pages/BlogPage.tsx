@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { blogMetadata } from '../data/blogMetadata';
 import { BlogCard } from '../components/blog/BlogCard';
 import { Badge } from '../components/common/Badge';
 import { PageMetadata } from '../components/common/PageMetadata';
@@ -12,10 +13,10 @@ type BlogState =
   | { status: 'empty'; articles: Article[] }
   | { status: 'error'; articles: Article[] };
 
-export function BlogPage() {
+export function BlogPage({ initialArticles = [] }: { initialArticles?: Article[] } = {}) {
   const [blogState, setBlogState] = useState<BlogState>({
-    status: 'loading',
-    articles: [],
+    status: initialArticles.length ? 'success' : 'loading',
+    articles: initialArticles,
   });
 
   useEffect(() => {
@@ -42,8 +43,7 @@ export function BlogPage() {
   return (
     <>
       <PageMetadata
-        title="Blog | Algoritmux"
-        description="Insights de Growth, vendas, inteligência artificial e design de conversão para operações B2B."
+        {...blogMetadata}
         canonical="/blog"
       />
       <section className="page-hero blog-hero">

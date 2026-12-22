@@ -36,7 +36,7 @@ class ArticleListResource extends JsonResource
                 ]
                 : null,
             'author' => $this->whenLoaded('author', fn (): array => [
-                'name' => $article->author->name,
+                'name' => $article->public_author ?? $article->author->name,
             ]),
             'seo' => [
                 'title' => $article->seo_title,

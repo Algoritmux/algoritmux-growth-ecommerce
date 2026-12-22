@@ -106,7 +106,7 @@ export function PageMetadata({
       'meta[property="og:type"]',
       'property',
       'og:type',
-      'website'
+      canonical?.startsWith('/blog/') ? 'article' : 'website'
     );
 
 

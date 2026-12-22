@@ -120,6 +120,15 @@ class ArticleForm
                                     ->disabled()
                                     ->dehydrated()
                                     ->required(),
+                                Select::make('public_author')
+                                    ->label('Assinatura pública')
+                                    ->placeholder('Manter autor original')
+                                    ->options([
+                                        'Guilherme Correia' => 'Guilherme Correia',
+                                        'Hugo Hoch' => 'Hugo Hoch',
+                                        'Kelvin Brancalhão' => 'Kelvin Brancalhão',
+                                    ])
+                                    ->helperText('Selecione o sócio após a aprovação do texto.'),
                                 TextInput::make('category')
                                     ->label('Categoria')
                                     ->required()

@@ -1,3 +1,4 @@
+import { LatestArticles } from '../components/blog/LatestArticles';
 import { Button } from "../components/common/Button";
 import { Badge } from "../components/common/Badge";
 import { PageMetadata } from "../components/common/PageMetadata";
@@ -493,6 +494,7 @@ export function HomePage() {
         </div>
       </section>
 
+      <LatestArticles />
       <section className="section section--neutral-dark final-cta">
         <div className="site-container final-cta__inner">
           <ResponsiveImage

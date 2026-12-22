@@ -93,6 +93,22 @@ describe('rotas públicas', () => {
     ).toBeVisible();
   });
 
+  it('mostra os três artigos mais recentes na home e o quarto na listagem', async () => {
+    const items = [1, 2, 3, 4].map(id => ({
+      ...routeArticle, title: 'Post ' + id, slug: 'post-' + id,
+    }));
+    vi.stubGlobal('fetch', vi.fn((url: string) => jsonResponse({
+      data: url.endsWith('?page=2') ? items.slice(3) : items.slice(0, 3),
+      meta: { last_page: 2 },
+    })));
+    const home = renderRoute('/');
+    expect(await screen.findByText('Post 3')).toBeVisible();
+    expect(screen.queryByText('Post 4')).toBeNull();
+    home.unmount();
+    renderRoute('/blog');
+    expect(await screen.findByText('Post 4')).toBeVisible();
+  });
+
   it('carrega um artigo pela rota dinâmica da API', async () => {
     vi.stubGlobal(
       'fetch',
